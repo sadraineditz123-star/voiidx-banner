@@ -1,0 +1,43 @@
+/* VOIIDXVAULT FIXED WALLPAPER */
+
+html {
+    min-height: 100%;
+    background-color: #080511;
+    overscroll-behavior-y: none;
+}
+
+body {
+    position: relative;
+    min-height: 100%;
+    background: transparent !important;
+    overscroll-behavior-y: none;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image: url("wallpaper/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 1;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* MOBILE WALLPAPER */
+
+@media (max-width: 768px) {
+    body::before {
+        background-image:
+            linear-gradient(
+                rgba(5,8,18,.35),
+                rgba(5,8,18,.35)
+            ),
+            url("wallpaper/mobile-background.jpg");
+    }
+}

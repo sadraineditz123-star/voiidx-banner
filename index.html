@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Announcement Banner</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin:0; height:100%; background:transparent; }
+body {
+  background: rgba(0,0,0,0.65);
+  display:flex; justify-content:center; align-items:center;
+  font-family: Arial, sans-serif; color:white;
+}
+.popup {
+  width: 320px; max-width: 92%;
+  background:#080808 center/cover no-repeat; border:1px solid #27c4c9;
+  border-radius:20px; padding:16px;
+  box-shadow:0 0 20px rgba(39, 133, 201, 0.25);
+}
+.header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.logo { width:58px; height:58px; border-radius:50%; border:1px solid #27a6c9; object-fit:cover; }
+.title { color:#50e2e4; font-size:19px; font-weight:bold; rgba(50,150,255,.18),0 0 25px rgba(50,150,255,.12),inset 0 0 8px rgba(150,200,255,.04); }
+.welcome-box { border:1px solid #27b9c9; border-radius:15px; padding:14px; background:rgba(0,0,0,0.5); line-height:1.7; box-shadow:0 0 12px rgba(50,150,255,.18),0 0 25px rgba(50,150,255,.12),inset 0 0 9px rgba(150,200,255,0.4); }
+.welcome-title { text-align:center; color:#e4bd50; font-size:18px; font-weight:bold; margin-bottom:12px; }
+.message { color:#eee; font-size:14px; white-space:pre-line; }
+.buttons { display:flex; gap:10px; margin-top:16px; }
+button { flex:1; padding:12px; border-radius:8px; border:1px solid #27a9c9; font-size:14px; font-weight:bold; }
+.close { background:rgba(0,0,0,0); color:#50e4dd; }
+.join { background:#28b4d4; color:#000; }
+</style>
+<!-- <link rel="stylesheet" href="background.css"> -->
+</head>
+<body>
+<div class="popup" id="popup" style="display:none">
+  <div class="header">
+    <img class="logo" id="logo" alt="Profile Logo">
+    <div class="title" id="title"></div>
+  </div>
+  <div class="welcome-box">
+    <div class="welcome-title" id="wtitle"></div>
+    <div class="message" id="msg"></div>
+  </div>
+  <div class="buttons">
+    <button class="close" onclick="closeBanner()">Close</button>
+    <button class="join" onclick="joinCommunity()">Join Now</button>
+  </div>
+</div>
+
+<script>
+var LINK = "";
+function closeBanner() {
+  if (window.Android) Android.close();
+  else document.getElementById("popup").style.display = "none";
+}
+function joinCommunity() {
+  if (window.Android) Android.open(LINK);
+  else window.open(LINK);
+}
+fetch("banner.json?" + Date.now())
+  .then(function(r){ return r.json(); })
+  .then(function(j){
+    if (j.show === false) { closeBanner(); return; }
+    document.getElementById("logo").src = j.logo;
+    document.getElementById("title").textContent = j.title;
+    document.getElementById("wtitle").textContent = j.welcome_title;
+    document.getElementById("msg").textContent = j.message;
+    LINK = j.link;
+    if (j.wallpaper) document.getElementById("popup").style.backgroundImage = "linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('" + j.wallpaper + "')";
+    document.getElementById("popup").style.display = "block";
+  })
+  .catch(function(){ closeBanner(); });
+</script>
+</body>
+</html>
