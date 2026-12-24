@@ -1,9 +1,9 @@
 {
-  "default_app": "com.example.app",
+  "default_app": "com.bandlab.bandlab",
   "apps": {
     "com.voidx.manager": {
       "show": true,
-      "update_version_code": ,
+      "update_version_code": 11220000,
 
       "normal": {
         "title": "VoidX Manager",
