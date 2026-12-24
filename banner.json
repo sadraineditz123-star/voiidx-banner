@@ -1,7 +1,7 @@
 {
-  "default_app": "com.voidx.manages",
+  "default_app": "com.voidx.manage",
   "apps": {
-    "com.voidx.manages": {
+    "com.voidx.manage": {
       "show": true,
       "update_version_code": 68,
 
