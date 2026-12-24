@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -289,60 +288,52 @@ fetch("banner.json?" + Date.now())
       throw new Error("Config not found");
     }
 
-    return r.json();
+    return r.text();
 
   })
-  .then(function(j) {
+  .then(function(text) {
+
+    // Treat an empty value as null so the JSON does not break
+    const j = JSON.parse(text.replace(
+      /("(?:default_app|update_version_code)"\s*:)(?=\s*[,}])/g,
+      "$1 null"
+    ));
 
     const popup = document.getElementById("popup");
     const apps = j.apps || {};
     const appKeys = Object.keys(apps);
 
-    // DEFAULT NORMAL POPUP PREVIEW
+    // Wrong or empty package: use the default app, otherwise the first app
+    const isKnown = function(name) {
+      return !!name && Object.prototype.hasOwnProperty.call(apps, name);
+    };
 
     const selectedPackage =
-      packageName || j.default_app || appKeys[0];
-
-    if (!selectedPackage || !apps[selectedPackage]) {
-      popup.style.display = "none";
-      return;
-    }
+      isKnown(packageName) ? packageName :
+      isKnown(j.default_app) ? j.default_app :
+      appKeys[0];
 
     const app = apps[selectedPackage];
 
-    if (app.show !== true) {
+    if (!app || app.show !== true) {
       popup.style.display = "none";
       return;
     }
 
-    // WITHOUT PACKAGE NAME = NORMAL POPUP
-
-    if (!packageName) {
-      setupPopup(app.normal, "normal");
-      return;
-    }
-
-    // EXACT VERSION CODE MATCH
-
-    const latestVersionCode = Number(app.update_version_code);
+    // Show the UPDATE POPUP only when both package and version code match
+    const latest = String(app.update_version_code ?? "").trim();
 
     const shouldUpdate =
       packageName === selectedPackage &&
-      versionParam !== null &&
-      versionParam.trim() !== "" &&
+      latest !== "" &&
       Number.isSafeInteger(installedVersionCode) &&
-      Number.isSafeInteger(latestVersionCode) &&
-      installedVersionCode === latestVersionCode &&
+      installedVersionCode === Number(latest) &&
       !!app.update;
 
     if (shouldUpdate) {
-
       setupPopup(app.update, "update");
-
     } else {
-
       setupPopup(app.normal, "normal");
-
     }
 
   })
