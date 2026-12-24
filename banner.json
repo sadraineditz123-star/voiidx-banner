@@ -1,9 +1,9 @@
 {
-  "default_app": "com.voidx.manage",
+  "default_app": "com.lemon.lvoverseas",
   "apps": {
-    "com.voidx.manage": {
+    "com.lemon.lvoverseas": {
       "show": true,
-      "update_version_code": 68,
+      "update_version_code": 19600200,
 
       "normal": {
         "title": "VoidX Manager",
