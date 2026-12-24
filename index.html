@@ -34,7 +34,7 @@ button { flex:1; padding:12px; border-radius:8px; border:1px solid #27a9c9; font
 <body>
 <div class="popup" id="popup" style="display:none">
   <div class="header">
-     <a href="http://www.youtube.com/@Void__x08" class= "logo"><img class="logo" id="logo" alt="Profile Logo"></a>
+  <img onclick="socialmedia()" class="logo" id="logo" alt="Profile Logo">
     <div class="title" id="title"></div>
   </div>
   <div class="welcome-box">
@@ -57,6 +57,10 @@ function joinCommunity() {
   if (window.Android) Android.open(LINK);
   else window.open(LINK);
 }
+function socialmedia() {
+  if (window.Android) Android.open(SOCIAL);
+  else window.open(SOCIAL);
+}
 fetch("banner.json?" + Date.now())
   .then(function(r){ return r.json(); })
   .then(function(j){
@@ -66,6 +70,7 @@ fetch("banner.json?" + Date.now())
     document.getElementById("wtitle").textContent = j.welcome_title;
     document.getElementById("msg").textContent = j.message;
     LINK = j.link;
+    SOCIAL = j.social;
     if (j.wallpaper) document.getElementById("popup").style.backgroundImage = "linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('" + j.wallpaper + "')";
     document.getElementById("popup").style.display = "block";
   })
