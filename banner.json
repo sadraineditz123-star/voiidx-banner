@@ -1,10 +1,30 @@
 {
-  "show": true,
-  "logo": "logo.png",
-  "title": "BY : VOiiDx",
-  "welcome_title": "✨ Hello & Welcome ✨",
-  "message": "Welcome, creator! 🎬\n\nLearn new tricks, get fresh templates and stay ahead with every update.\n\nYour journey starts here. 🚀",
-  "link": "https://t.me/+QKoX4dsg-M40NGZl",
-  "social": "http://www.youtube.com/@Void__x08",
-  "wallpaper":"wallpaper.jpg"
+  "default_app": "com.voidx.manager",
+  "apps": {
+    "com.voidx.manager": {
+      "show": true,
+      "update_version_code": 10,
+
+      "normal": {
+        "title": "VoidX Manager",
+        "welcome_title": "✨ Hello & Welcome ✨",
+        "message": "Welcome, creator! 🎬\n\nLearn new tricks, get fresh templates and stay ahead with every update.\n\nYour journey starts here. 🚀",
+        "logo": "logo.png",
+        "link": "https://example.com/community",
+        "social": "https://example.com/social",
+        "wallpaper": "wallpaper.jpg"
+      },
+
+      "update": {
+        "title": "VoidX Manager",
+        "welcome_title": "Update Available!",
+        "message": "Update Available! 🎉\n\nA new version is ready with the latest improvements and features.\n\nUpdate now to enjoy! 🚀",
+        "logo": "logo.png",
+        "link": "https://example.com/update",
+        "social": "https://example.com/social",
+        "join": "https://example.com/community",
+        "wallpaper": "wallpaper.jpg"
+      }
+    }
+  }
 }
