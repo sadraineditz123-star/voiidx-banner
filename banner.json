@@ -4,6 +4,13 @@
     "com.lemon.lvoverseas": {
       "show": true,
       "update_version_code": 19600200,
+      
+      
+  "default_app": "com.alightcreative.motion",
+  "apps": {
+    "com.alightcreative.motion": {
+      "show": true,
+      "update_version_code": 1028519,
 
       "normal": {
         "title": "VoidX Manager",
