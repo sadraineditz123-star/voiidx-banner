@@ -22,7 +22,7 @@
     }
   },
   "apps": {
-    "com.lemon.lvoverseas": { "show": false, "update_version_code": 19600200 },
+    "com.lemon.lvoverseas": { "show": true, "update_version_code": 19600200 },
     "com.alightcreative.motion": { "show": false, "update_version_code": 1028519 }
   }
 }
