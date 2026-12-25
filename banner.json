@@ -22,7 +22,6 @@
     }
   },
   "apps": {
-    "com.lemon.lvoverseas": { "show": true, "update_version_code": 19600200 },
-    "com.alightcreative.motion": { "show": true, "update_version_code": 1028519 }
+    "com.voidx.manager": { "show": true, "update_version_code": 68 }
   }
 }
