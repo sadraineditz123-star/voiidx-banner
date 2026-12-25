@@ -4,9 +4,29 @@
     "com.lemon.lvoverseas": {
       "show": true,
       "update_version_code": 19600200,
-      
-      
-  "default_app": "com.alightcreative.motion",
+
+      "normal": {
+        "title": "VoidX Manager",
+        "welcome_title": "✨ Hello & Welcome ✨",
+        "message": "Welcome, creator! 🎬\n\nLearn new tricks, get fresh templates and stay ahead with every update.\n\nYour journey starts here. 🚀",
+        "logo": "logo.png",
+        "link": "https://t.me/+QKoX4dsg-M40NGZl",
+        "social": "https://youtube.com/@void__x08",
+        "wallpaper": "wallpaper.jpg"
+      },
+
+      "update": {
+        "title": "VoidX Manager",
+        "welcome_title": "Update Available!",
+        "message": "Update Available! 🎉\n\nA new version is ready with the latest improvements and features.\n\nUpdate now to enjoy! 🚀",
+        "logo": "logo.png",
+        "link": "https://t.me/+QKoX4dsg-M40NGZl",
+        "social": "https://youtube.com/@void__x08",
+        "join": "https://t.me/+QKoX4dsg-M40NGZl",
+        "wallpaper": "wallpaper.jpg"
+        
+        
+          "default_app": "com.alightcreative.motion",
   "apps": {
     "com.alightcreative.motion": {
       "show": true,
