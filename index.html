@@ -299,7 +299,6 @@ fetch("banner.json?" + Date.now())
       "$1 null"
     ));
 
-    const popup = document.getElementById("popup");
     const apps = j.apps || {};
     const appKeys = Object.keys(apps);
 
@@ -314,27 +313,23 @@ fetch("banner.json?" + Date.now())
       appKeys[0];
 
     // Join the common text and links with this app's own settings
-    const own = apps[selectedPackage];
+    const own = apps[selectedPackage] || {};
     const common = j.common || {};
-    const app = own && Object.assign({}, own, {
+    const app = Object.assign({}, own, {
       normal: Object.assign({}, common.normal, own.normal),
       update: Object.assign({}, common.update, own.update)
     });
 
-    if (!app || app.show !== true) {
-      popup.style.display = "none";
-      return;
-    }
-
-    // Show the UPDATE POPUP only when both package and version code match
+    // UPDATE POPUP only when show is true and package and version code match;
+    // otherwise NORMAL POPUP
     const latest = String(app.update_version_code ?? "").trim();
 
     const shouldUpdate =
+      app.show === true &&
       packageName === selectedPackage &&
       latest !== "" &&
       Number.isSafeInteger(installedVersionCode) &&
-      installedVersionCode === Number(latest) &&
-      !!app.update;
+      installedVersionCode === Number(latest);
 
     if (shouldUpdate) {
       setupPopup(app.update, "update");
