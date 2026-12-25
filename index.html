@@ -281,7 +281,21 @@ const installedVersionCode =
     ? Number(versionParam)
     : NaN;
 
-fetch("banner.json?" + Date.now())
+fetch("https://api.github.com/repos/sadraineditz123-star/voiidx-banner/commits/main", {
+  headers: { Accept: "application/vnd.github.sha" },
+  cache: "no-store"
+})
+  .then(function(r) { return r.ok ? r.text() : ""; })
+  .catch(function() { return ""; })
+  .then(function(sha) {
+    // Load banner.json and images from the newest commit
+    if (sha) {
+      const base = document.createElement("base");
+      base.href = "https://raw.githubusercontent.com/sadraineditz123-star/voiidx-banner/" + sha.trim() + "/";
+      document.head.appendChild(base);
+    }
+    return fetch("banner.json?" + Date.now());
+  })
   .then(function(r) {
 
     if (!r.ok) {
