@@ -313,7 +313,13 @@ fetch("banner.json?" + Date.now())
       isKnown(j.default_app) ? j.default_app :
       appKeys[0];
 
-    const app = apps[selectedPackage];
+    // Join the common text and links with this app's own settings
+    const own = apps[selectedPackage];
+    const common = j.common || {};
+    const app = own && Object.assign({}, own, {
+      normal: Object.assign({}, common.normal, own.normal),
+      update: Object.assign({}, common.update, own.update)
+    });
 
     if (!app || app.show !== true) {
       popup.style.display = "none";
