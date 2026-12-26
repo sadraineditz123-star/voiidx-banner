@@ -1,5 +1,5 @@
 {
-  "default_app": "com.voidx.manager",
+  "default_app": "com.voidx.manages",
   "common": {
     "normal": {
       "title": "VoidX Manager",
@@ -22,6 +22,6 @@
     }
   },
   "apps": {
-    "com.voidx.manager": { "show": true, "update_version_code": 68 }
+    "com.voidx.manages": { "show": true, "update_version_code": 100 }
   }
 }
