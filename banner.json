@@ -22,6 +22,6 @@
     }
   },
   "apps": {
-    "com.voidx.manages": { "show": true, "update_version_code": 100 }
+    "com.voidx.manages": { "show": false, "update_version_code": 100 }
   }
 }
