@@ -23,7 +23,7 @@
   },
   "apps": {
     "com.voidx.manages": { "show": false, "update_version_code": 100 },
-    "com.alightcreative.motion": { "show": false, "update_version_code": 1028519 }
+    "com.alightcreative.motion": { "show": true, "update_version_code": 1028519 }
     
   }
 }
