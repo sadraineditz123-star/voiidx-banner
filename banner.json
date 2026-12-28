@@ -23,6 +23,6 @@
   },
   "apps": {
     "com.voidx.manages": { "show": false, "update_version_code": 100 },
-    "com.daaw.avee": { "show": false, "update_version_code": 101 }
+    "com.dw.ee": { "show": false, "update_version_code": 101 }
   }
 }
